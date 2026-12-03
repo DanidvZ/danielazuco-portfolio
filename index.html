@@ -554,18 +554,24 @@ body{background:
   <p class="sub">Puedes escribirme directamente o copiar mis datos de contacto para agendar una entrevista.</p>
   <div class="clist">
     <div class="crow">
-      <div style="min-width:0"><small>Email</small><a class="v" href="mailto:danieladelvallezuco@gmail.com">danieladelvallezuco@gmail.com</a></div>
+      <div style="min-width:0"><small>Email</small><a class="v" data-em href="#">…</a></div>
       <button class="mini-btn" id="cp-mail"><span data-i="copy" data-s="13"></span><span>Copiar</span></button>
     </div>
     <div class="crow">
-      <div><small>Teléfono / WhatsApp</small><a class="v" href="https://wa.me/543815048057" target="_blank" rel="noreferrer">(+54) 381-5048057</a></div>
-      <a class="mini-btn" href="https://wa.me/543815048057" target="_blank" rel="noreferrer"><span data-i="phone" data-s="13"></span>WhatsApp</a>
+      <div><small>Teléfono / WhatsApp</small><a class="v" data-wa data-wa-txt href="#" target="_blank" rel="noreferrer">…</a></div>
+      <a class="mini-btn" data-wa href="#" target="_blank" rel="noreferrer"><span data-i="phone" data-s="13"></span>WhatsApp</a>
     </div>
     <a class="crow" href="https://www.linkedin.com/in/daniela-zuco" target="_blank" rel="noreferrer"><span>linkedin.com/in/daniela-zuco</span><span data-i="diagonal" data-s="15"></span></a>
   </div>
 </dialog>
 
 <script>
+// Contacto protegido contra bots: se arma al cargar la página
+const EM='moc.liamg@ocuzellavledaleinad'.split('').reverse().join(''),WA='750840518345'.split('').reverse().join('');
+document.querySelectorAll('[data-em]').forEach(a=>{a.href='mailto:'+EM;a.textContent=EM});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA});
+document.querySelectorAll('[data-wa-txt]').forEach(a=>{a.textContent='(+'+WA.slice(0,2)+') '+WA.slice(2,5)+'-'+WA.slice(5)});
+
 {
 const P={
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -719,7 +725,7 @@ dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
 const cp=$('cp-mail');
 cp.addEventListener('click',async()=>{
   const lbl=cp.lastElementChild;
-  try{await navigator.clipboard.writeText('danieladelvallezuco@gmail.com');cp.firstElementChild.outerHTML=ic('check',13);lbl.textContent='Copiado'}
+  try{await navigator.clipboard.writeText(EM);cp.firstElementChild.outerHTML=ic('check',13);lbl.textContent='Copiado'}
   catch(e){const r=document.createRange();r.selectNodeContents(dlg.querySelector('.crow .v'));const s=getSelection();s.removeAllRanges();s.addRange(r);lbl.textContent='Seleccionado'}
   setTimeout(()=>{cp.firstElementChild.outerHTML=ic('copy',13);lbl.textContent='Copiar'},2200);
 });
